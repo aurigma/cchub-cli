@@ -18,6 +18,8 @@ import { GenerateCommands } from "../commands/generate";
 import { DesignGenerator } from "../services/designs/design-generator";
 import { DesignSaveService } from "../services/designs/design-save-service";
 import { DesignDataSchemaService } from "../services/designs/design-data-schema-service";
+import { DesignSurfacesService } from "../services/designs/design-surfaces-service";
+import { AppendDesignSurfacesUseCase } from "../use-cases/designs/append-design-surfaces";
 import { VdpDatasetCsvConverter } from "../services/vdp/vdp-dataset-csv-converter";
 import { AssetsCommands } from "../commands/assets";
 import { AssetsDesignsCommands } from "../commands/assets/designs";
@@ -261,6 +263,12 @@ function registerServices() {
 
     container.register(DesignDataSchemaService, {
         useClass: DesignDataSchemaService
+    });
+    container.register(DesignSurfacesService, {
+        useClass: DesignSurfacesService
+    });
+    container.register(AppendDesignSurfacesUseCase, {
+        useClass: AppendDesignSurfacesUseCase
     });
 
     container.register(VdpDatasetCsvConverter, {

@@ -1,4 +1,4 @@
-import { ApiClientConfiguration, DesignAtomsImagesApiClient, DesignAtomsServiceApiClient, DesignAtomsPrintProductItemsApiClient } from "@aurigma/axios-design-atoms-api-client";
+import { ApiClientConfiguration, DesignAtomsImagesApiClient, DesignAtomsServiceApiClient, DesignAtomsPrintProductApiClient, DesignAtomsPrintProductItemsApiClient } from "@aurigma/axios-design-atoms-api-client";
 import { BaseCCHubApiClientBuilder, IApiClientConfiguration } from "./base-cchub-api-client-builder";
 import { inject, injectable } from "tsyringe";
 import { CCHubAuth } from "../auth/cchub-auth";
@@ -30,6 +30,11 @@ export class DesignAtomsApiClientBuilder extends BaseCCHubApiClientBuilder {
         const apiClientConfig = await this.initApiClientConfiguration() as ApiClientConfiguration;
 
         return new DesignAtomsServiceApiClient(apiClientConfig);
+    }
+
+    public async buildDesignAtomsPrintProductApiClient(): Promise<DesignAtomsPrintProductApiClient> {
+        const apiClientConfig = await this.initApiClientConfiguration() as ApiClientConfiguration;
+        return new DesignAtomsPrintProductApiClient(apiClientConfig);
     }
 
     public async buildDesignAtomsPrintProductItemsApiClient(): Promise<DesignAtomsPrintProductItemsApiClient> {

@@ -26,6 +26,14 @@ export class DesignsView extends TableListView<DesignListRow> implements ListPre
     ];
     public readonly csvColumns: readonly CsvColumn<DesignListRow>[] = ["id", "name", "path", "size", "hasProblems", "lastModifiedDate"];
 
+    surfacesAppended(designId: string, addedCount: number): string {
+        return success(`Appended ${addedCount} surface(s) to design ${designId}.`);
+    }
+
+    surfacesPartiallyAppended(designId: string, addedCount: number, totalCount: number): string {
+        return `The API confirmed ${addedCount} of ${totalCount} surface insertions into design ${designId} before an error occurred.`;
+    }
+
     dataSchemaLinked(designId: string, schemaId: string): string {
         return success(`Data schema ${schemaId} linked to design ${designId}. No design problems detected.`);
     }

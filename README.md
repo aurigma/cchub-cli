@@ -188,6 +188,20 @@ Custom parameter values remain strings, including numbers such as `sides=2`. Quo
 
 Output includes unit price and discount, quantity, total price, total discount, final `totalCost`, and applied price/discount rules. The response has no currency field, so the CLI does not add a currency symbol or round the returned numbers. `--json` selects JSON for result output; existing startup/authentication diagnostics may still appear, as with other commands.
 
+### Append design surfaces
+
+```bash
+cchub-cli assets designs append <targetDesignId> <sourceDesignId> [moreSourceDesignIds...]
+```
+
+Copies all surfaces to the end of the target design in the order of the source IDs.
+Surfaces from each source retain their original order. Only the target design is modified.
+If an insertion fails after earlier insertions succeed, the command reports the partial result.
+
+### Generating designs and importing products with assets
+
+See [Generating Designs from Mockups and Importing Products with Assets](PRODUCT_IMPORT_WITH_ASSETS.md) to measure print areas, preview one design, and plan a product import with variants.
+
 ## Development
 
 To build the project, run:

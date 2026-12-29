@@ -10,6 +10,7 @@ import { AssetSortField, ASSET_SORT_FIELDS } from "../assets";
 import { DesignDataSchemaService } from "../../services/designs/design-data-schema-service";
 import { parseNonEmptyString, parseNonNegativeInteger, parsePositiveInteger } from "../../cli/option-parsers";
 import { CliPartialSuccessError, CliUsageError } from "../../cli/errors";
+import { AppendDesignSurfacesUseCase } from "../../use-cases/designs/append-design-surfaces";
 
 interface LinkDataSchemaOptions {
     designId: string;
@@ -30,6 +31,7 @@ export class AssetsDesignsCommands {
     constructor(
         @inject(AssetStorageApiClientBuilder) private readonly assetStorageApi: AssetStorageApiClientBuilder,
         @inject(DesignDataSchemaService) private readonly designDataSchemaService: DesignDataSchemaService,
+        @inject(AppendDesignSurfacesUseCase) private readonly appendDesignSurfaces: AppendDesignSurfacesUseCase,
         @inject(DesignsView) private readonly designsView: DesignsView,
         @inject("designsListView") private readonly listView: ListView<DesignListRow>,
         @inject("Logger") private readonly logger: Logger
@@ -74,7 +76,26 @@ export class AssetsDesignsCommands {
                 await this.linkDataSchema(options);
             });
 
+        command
+            .command("append")
+            .description("Copies surfaces from source designs to the end of the target design")
+            .argument("<targetDesignId>", "Target design asset ID", parseNonEmptyString)
+            .argument("<sourceDesignIds...>", "Source design asset IDs in the order to append", (value: string, ids: string[] = []) =>
+                [...ids, parseNonEmptyString(value)])
+            .action((targetDesignId: string, sourceDesignIds: string[]) => this.append(targetDesignId, sourceDesignIds));
+
         return command;
+    }
+
+    private async append(targetDesignId: string, sourceDesignIds: string[]): Promise<void> {
+        const result = await this.appendDesignSurfaces.execute({ targetDesignId, sourceDesignIds });
+        if (result.status === "partial") {
+            throw new CliPartialSuccessError(
+                this.designsView.surfacesPartiallyAppended(targetDesignId, result.addedCount, result.totalCount),
+                result.error
+            );
+        }
+        console.log(this.designsView.surfacesAppended(targetDesignId, result.addedCount));
     }
 
     private async linkDataSchema(options: LinkDataSchemaOptions): Promise<void> {

@@ -1,0 +1,64 @@
+{
+  "id": 1566,
+  "name": "1566 Sweatshirt",
+  "category": "Apparel",
+  "skuPattern": "{id}-{color}-{position}-{technology}",
+  "colorCodes": {
+    "Ivory": "IV",
+    "Terracotta": "TC",
+    "Blue Jean": "BJ",
+    "Blue Spruce": "BS"
+  },
+  "colorVariationImageFolder": "Sweatshirt",
+  "colorVariationImageResolution": 50.8,
+  "surfaces": [
+    {
+      "name": "Front",
+      "imagePattern": "1566_{color}_Flat_Front.png",
+      "printAreas": [
+        {
+          "name": "Front and back",
+          "code": "FB",
+          "x_mm": 351.5,
+          "y_mm": 420,
+          "width_mm": 297,
+          "height_mm": 210
+        }
+      ]
+    },
+    {
+      "name": "Back",
+      "imagePattern": "1566_{color}_Flat_Back.png",
+      "printAreas": [
+        {
+          "name": "Front and back",
+          "code": "FB",
+          "x_mm": 351.5,
+          "y_mm": 360,
+          "width_mm": 297,
+          "height_mm": 420
+        }
+      ]
+    }
+  ],
+  "printTechnologies": [
+    {
+      "name": "DTG",
+      "code": "DTG",
+      "mode": "fullcolor",
+      "settings": {
+        "colorSpace": "rgb"
+      }
+    },
+    {
+      "name": "White",
+      "code": "WH",
+      "mode": "nocolor",
+      "settings": {
+        "displayColor": "rgb(255,255,255)",
+        "outputColor": "cmyk(0%,0%,0%,100%,100%)",
+        "useDithering": true
+      }
+    }
+  ]
+}

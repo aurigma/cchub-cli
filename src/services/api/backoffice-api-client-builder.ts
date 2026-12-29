@@ -31,4 +31,9 @@ export class BackOfficeApiClientBuilder extends BaseCCHubApiClientBuilder {
 
         return new BackOfficeApiClient.ProductsManagementApiClient(apiClientConfig);
     }
+
+    public async buildProductReferencesManagementApiClient() {
+        const config = await this.initApiClientConfiguration() as BackOfficeApiClient.ApiClientConfiguration;
+        return new BackOfficeApiClient.ProductReferencesManagementApiClient(config);
+    }
 }

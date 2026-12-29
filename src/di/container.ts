@@ -1,3 +1,6 @@
+import { ProductImportView } from "../views/product-import";
+import { ImportProductWithAssetsUseCase } from "../use-cases/products/import-product-with-assets";
+import { GenerateDesignFromMockupUseCase } from "../use-cases/designs/generate-design-from-mockup";
 import "reflect-metadata";
 import { container, InjectionToken, Lifecycle } from "tsyringe";
 import { CCHubConfiguration } from "../config/cchub-configuration";
@@ -18,6 +21,8 @@ import { GenerateCommands } from "../commands/generate";
 import { DesignGenerator } from "../services/designs/design-generator";
 import { DesignSaveService } from "../services/designs/design-save-service";
 import { DesignDataSchemaService } from "../services/designs/design-data-schema-service";
+import { DesignSurfacesService } from "../services/designs/design-surfaces-service";
+import { AppendDesignSurfacesUseCase } from "../use-cases/designs/append-design-surfaces";
 import { VdpDatasetCsvConverter } from "../services/vdp/vdp-dataset-csv-converter";
 import { AssetsCommands } from "../commands/assets";
 import { AssetsDesignsCommands } from "../commands/assets/designs";
@@ -81,6 +86,7 @@ const registerDependencies = () => {
 };
 
 function registerViews() {
+    container.register(ProductImportView, { useClass: ProductImportView });
     container.register(ProductVariantsView, { useClass: ProductVariantsView });
     registerListView("productsListView", ProductsView);
     registerListView("productVariantsListView", ProductVariantsView);
@@ -209,6 +215,8 @@ function registerApiClientBuilders() {
 }
 
 function registerServices() {
+    container.register(GenerateDesignFromMockupUseCase, { useClass: GenerateDesignFromMockupUseCase });
+    container.register(ImportProductWithAssetsUseCase, { useClass: ImportProductWithAssetsUseCase });
     container.register(CalculatePriceUseCase, { useClass: CalculatePriceUseCase });
     container.register(ListProductsUseCase, { useClass: ListProductsUseCase });
     container.register(
@@ -261,6 +269,12 @@ function registerServices() {
 
     container.register(DesignDataSchemaService, {
         useClass: DesignDataSchemaService
+    });
+    container.register(DesignSurfacesService, {
+        useClass: DesignSurfacesService
+    });
+    container.register(AppendDesignSurfacesUseCase, {
+        useClass: AppendDesignSurfacesUseCase
     });
 
     container.register(VdpDatasetCsvConverter, {

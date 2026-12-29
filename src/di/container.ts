@@ -1,3 +1,6 @@
+import { ProductImportView } from "../views/product-import";
+import { ImportProductWithAssetsUseCase } from "../use-cases/products/import-product-with-assets";
+import { GenerateDesignFromMockupUseCase } from "../use-cases/designs/generate-design-from-mockup";
 import "reflect-metadata";
 import { container, InjectionToken, Lifecycle } from "tsyringe";
 import { CCHubConfiguration } from "../config/cchub-configuration";
@@ -83,6 +86,7 @@ const registerDependencies = () => {
 };
 
 function registerViews() {
+    container.register(ProductImportView, { useClass: ProductImportView });
     container.register(ProductVariantsView, { useClass: ProductVariantsView });
     registerListView("productsListView", ProductsView);
     registerListView("productVariantsListView", ProductVariantsView);
@@ -211,6 +215,8 @@ function registerApiClientBuilders() {
 }
 
 function registerServices() {
+    container.register(GenerateDesignFromMockupUseCase, { useClass: GenerateDesignFromMockupUseCase });
+    container.register(ImportProductWithAssetsUseCase, { useClass: ImportProductWithAssetsUseCase });
     container.register(CalculatePriceUseCase, { useClass: CalculatePriceUseCase });
     container.register(ListProductsUseCase, { useClass: ListProductsUseCase });
     container.register(

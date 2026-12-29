@@ -198,6 +198,10 @@ Copies all surfaces to the end of the target design in the order of the source I
 Surfaces from each source retain their original order. Only the target design is modified.
 If an insertion fails after earlier insertions succeed, the command reports the partial result.
 
+### Generating designs and importing products with assets
+
+See [Generating Designs from Mockups and Importing Products with Assets](PRODUCT_IMPORT_WITH_ASSETS.md) to measure print areas, preview one design, and plan a product import with variants.
+
 ## Development
 
 To build the project, run:
